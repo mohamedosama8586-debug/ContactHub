@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD System — Product Catalog</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+<nav class="navbar navbar-expand-lg position-fixed start-0 end-0 mt-2 mb-2 top-0 z-3 navbar1" id="navbar-example">
+ <div class="container-xxl">
+
+    <!-- Logo -->
+   <a class="navbar-brand d-flex align-items-center" href="#">
+    
+    <div class="brand-icon me-3">
+        <i class="fa-solid fa-address-book"></i>
+    </div>
+
+    <div class="d-flex flex-column">
+        <h2 class="brand-name fw-bold m-0">
+            Contact<span class="second">Hub</span>
+        </h2>
+
+        <span class="brand-subtitle fs-6 fw-normal text-secondary fw-bold">
+            Smart Contact Manager
+        </span>
+    </div>
+
+</a>
+
+
+    
+  
+
+    <!-- Navbar Content -->
+  
+
+  
+
+      <!-- Right Side -->
+      <div class="d-flex gap-4 align-items-center rightSide">
+
+ <button
+          class="btn openCard btn-outline-success hover-button text-white fw-bold fs-6 rounded-4 py-3 border-0 px-4"
+          type="button"
+        >
+         <i class="fa-solid fa-plus mx-1"></i> <span>Add Contact</span>
+        </button>
+
+
+        <div class="d-flex">
+       <i class="fa-solid fa-bell icon m-3 d-none d-md-block"></i>
+        <i class="fa-solid fa-gear icon m-3 d-none d-md-block"></i>
+        </div>
+
+       <img src="images/imgi_1_avatar-4.jpg" class="rounded-4"  alt="img">
+
+      </div>
+
+    </div>
+
+
+</nav>
+
+<section class="main">
+  <div class="container ">
+    <div class="row g-4">
+      <div class="col-sm-6 col-md-4">
+        <div class="stat-cards d-flex align-items-center  gap-3">
+          <div class="stat-icon icon-blue">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="stat-label">TOTAL</span>
+            <h4 class="stat-value "id="total"></h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4">
+        <div class="stat-cards d-flex align-items-center gap-3">
+          <div class="stat-icon icon-orange">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="stat-label" >FAVORITES</span>
+            <h4 class="stat-value"id="favoriteCount"></h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4">
+        <div class="stat-cards d-flex align-items-center gap-3">
+          <div class="stat-icon icon-red">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="stat-label">EMERGENCY</span>
+            <h4 class="stat-value " id="emergencyCount"></h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contacts-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Left: All Contacts -->
+      <div class="col-lg-8">
+        <div class="contacts-header mb-4">
+          <h2 class="contacts-title">All Contacts</h2>
+          <p class="contacts-subtitle">Manage and organize your <span id="contactsCount"></span> contacts</p>
+        </div>
+
+        <div class="search-wrapper mb-4">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input oninput="search()" type="text" class="search-input" placeholder="Search by name, phone, or email...">
+        </div>
+
+      
+ <div class="row" id="row-data">
+
+ </div>
+      </div>
+ 
+
+
+
+
+         
+      <!-- Right: Sidebar -->
+      <div class="col-lg-4">
+        <div class="d-flex  flex-column gap-4">
+
+  <div class="box mb-2  ">  
+       <div class="  kp2 p-3">
+        <div class="d-flex gap-2 ">
+          <div class="stat-icon icon-orange">
+               <i class="fa-solid fa-star"></i>
+              </div>
+              <div> 
+                 <div class="d-flex flex-column">
+                <h5 class="side-card-title">Favorites</h5>
+                <span class="side-card-subtitle">Quick access to starred contacts</span>
+              </div></div>
+        </div>
+       </div>
+      
+       <div id="userFav" class="side-card-body d-flex flex-column gap-2 ">
+              
+            </div>
+      
+      
+      
+      </div>
+         
+          </div>
+        <div class="d-flex flex-column gap-4">
+
+  <div class=" box mt-2">  
+       <div class="  kp1 p-3">
+        <div class="d-flex gap-2 ">
+          <div class="stat-icon icon-red">
+             <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div> 
+                 <div class="d-flex flex-column">
+                <h5 class="side-card-title">Emergency</h5>
+                <span class="side-card-subtitle">Important contacts for urgent calls</span>
+              </div></div>
+        </div>
+       </div>
+      
+       <div id="userEmer" class="side-card-body d-flex flex-column gap-2" >
+             
+            </div>
+      
+      
+      
+      </div>
+         
+          </div>
+
+        
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="lightContainer d-none">
+<!-- Overlay -->
+<div class="modal-overlay" id="addContactOverlay">
+  <div class="add-contact-modal">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <h3 class="modal-title">Add New Contact</h3>
+      <button class="modal-close" id="closeModalBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <!-- Avatar -->
+      <div class="d-flex flex-column align-items-center mb-4">
+        <div class="avatar-placeholder">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <button class="change-photo-btn mt-3">
+          <i class="fa-solid fa-camera"></i> Change Photo
+        </button>
+      </div>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label class="form-label">Full Name <span class="required">*</span></label>
+        <input type="text"id="fullName" oninput="validiationInput(this ,'msgName')" class="form-control-custom" placeholder="Enter full name">
+        <span class="error-message  d-none" id="msgName">Please enter your full name (at least two names, letters only).</span>
+
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label class="form-label">Phone Number <span class="required">*</span></label>
+        <input type="text" id="phoneNumber" oninput="validiationInput(this ,'msgPhone')" class="form-control-custom" placeholder="e.g., 01012345678">
+        <span class="error-message  d-none" id="msgPhone">Please enter a valid Egyptian phone number (e.g., 01xxxxxxxxx).</span>
+
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="Email"oninput="validiationInput(this ,'msgEmail')" class="form-control-custom" placeholder="name@example.com">
+        <span class="error-message  d-none" id="msgEmail">Please enter a valid email address.</span>
+
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <input type="text" id="Address" oninput="validiationInput(this ,'msgAddress')"class="form-control-custom" placeholder="Enter address">
+        <span class="error-message  d-none" id="msgAddress">Please enter a valid address (at least 5 characters).</span>
+
+      </div>
+
+      <!-- Group -->
+      <div class="form-group">
+        <label class="form-label">Group</label>
+        <select class="form-control-custom" oninput="validiationInput(this ,'msgGroup')" id="Group">
+          <option selected disabled>Select a group</option>
+          <option>Family</option>
+          <option>Work</option>
+          <option>Friends</option>
+          <option>Other</option>
+        </select>
+        <span class="error-message  d-none" id="msgGroup">Invalid group selection. Please choose a valid option from the list.</span>
+
+      </div>
+
+      <!-- Notes -->
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea id="Notes" class="form-control-custom"  rows="3" placeholder="Add notes about this contact"></textarea>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="d-flex gap-4 mb-2">
+        <label class="check-option">
+          <input type="checkbox" id="Favorite">
+          <i class="fa-solid fa-star icon-favorite"></i> Favorite
+        </label>
+        <label class="check-option">
+          <input type="checkbox" id="Emergency">
+          <i class="fa-solid fa-heart icon-emergency"></i> Emergency
+        </label>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancelModalBtn">Cancel</button>
+      <button class="btn-save" id="btnSave">
+        <i class="fa-solid fa-check"></i> Save Contact
+      </button>
+      <button class="btn-save d-none" id="btnUpdate" >
+        <i class="fa-solid fa-check "></i> Update Contact
+      </button>
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
+
+  
